@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RudyGuidesYou – Personal Assistance in Türkiye</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="RudyGuidesYou helps foreigners in Türkiye with business meetings, daily life, bureaucracy and emergencies – with trusted local support by your side."
+  />
+  <meta name="theme-color" content="#27c2c2" />
+
+  <style>
+    :root {
+      --turquoise: #27c2c2;
+      --turquoise-dark: #1c8f8f;
+      --gray-bg: #f4f4f6;
+      --gray-text: #555;
+      --dark: #222;
+      --white: #ffffff;
+
+      --radius-card: 14px;
+      --radius-large: 18px;
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.05);
+      --shadow-strong: 0 14px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth; /* menüden bölümlere yumuşak kaydırma */
+    }
+
+    body {
+      background: var(--gray-bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--turquoise-dark);
+      outline-offset: 2px;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--turquoise), var(--turquoise-dark));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--turquoise-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--gray-text);
+    }
+
+    .nav-links a:hover {
+      color: var(--turquoise-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(
+        135deg,
+        var(--turquoise) 0%,
+        #7ad7d7 45%,
+        var(--gray-bg) 100%
+      );
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-text {
+      flex: 1 1 260px;
+      color: var(--dark);
+    }
+
+    .hero-text h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 1.25rem;
+      max-width: 520px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--turquoise-dark);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--turquoise-dark);
+      color: var(--white);
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--turquoise-dark);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: #333;
+      margin-top: 0.75rem;
+    }
+
+    .hero-image {
+      flex: 1 1 260px;
+      min-width: 260px;
+      background: var(--white);
+      border-radius: var(--radius-large);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-strong);
+    }
+
+    .hero-image h2 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--turquoise-dark);
+    }
+
+    .hero-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--gray-text);
+    }
+
+    .hero-list li {
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--turquoise-dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    section p.section-subtitle {
+      font-size: 0.95rem;
+      color: var(--gray-text);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    /* Services */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--turquoise-dark);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+    }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      counter-reset: step;
+    }
+
+    .step {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 1.1rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 0.8rem;
+      right: 0.9rem;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(39, 194, 194, 0.12);
+    }
+
+    .step h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+    }
+
+    /* Contact */
+    /* Buradaki scroll-margin-top, sticky header yüzünden başlık gizlenmesin diye */
+    #contact {
+      scroll-margin-top: 80px;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 1.75rem;
+    }
+
+    form {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+      color: var(--dark);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #d0d0d0;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+    }
+
+    .contact-info strong {
+      color: var(--dark);
+    }
+
+    .contact-tag {
+      display: inline-block;
+      background: #e0f5f5;
+      color: var(--turquoise-dark);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #dedede;
+      padding: 1rem 0;
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      text-align: center;
+      background: var(--white);
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 1.7rem;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-image {
+        width: 100%;
+      }
+
+      section {
+        padding: 2.25rem 0;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <span class="logo-mark">RG</span>
+        <span class="logo-text">RudyGuidesYou</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">For foreigners in Türkiye</div>
+        <h1>Personal assistance for your life and business in Türkiye.</h1>
+        <p>
+          RudyGuidesYou helps you handle daily life, business meetings, bureaucracy and unexpected problems in Türkiye – with a trusted local by your side.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://wa.me/905059974766"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contact on WhatsApp
+          </a>
+          <a href="#services" class="btn-secondary">
+            See what we do
+          </a>
+        </div>
+        <div class="hero-note">
+          Available in English. Support in Istanbul and other major cities.
+        </div>
+      </div>
+
+      <aside class="hero-image">
+        <h2>We can help you with:</h2>
+        <ul class="hero-list">
+          <li>Airport, hotel and city transfers</li>
+          <li>Bank, notary and legal appointments</li>
+          <li>Translation during meetings</li>
+          <li>Daily life questions and emergencies</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2>Services</h2>
+      <p class="section-subtitle">
+        Flexible support for short trips, long stays and business visits.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h3>Business & Work Support</h3>
+          <p>
+            Meeting arrangements, interpretation and local guidance for offices, contracts and corporate visits.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Travel & Daily Life</h3>
+          <p>
+            Help with transportation, basic health issues, shopping, restaurants and understanding how things work in Türkiye.
+          </p>
+        </div>
+        <div class="card">
+          <h3>On-demand Assistance</h3>
+          <p>
+            If you are in trouble, confused or stuck, you can reach out and we will guide you – or be there in person when possible.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works">
+    <div class="container">
+      <h2>How it works</h2>
+      <p class="section-subtitle">
+        Simple, human-centered support – online or face to face.
+      </p>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Contact us</h3>
+          <p>
+            Send a WhatsApp message or an email with your dates, city and what you may need help with.
+          </p>
+        </div>
+        <div class="step">
+          <h3>2. We plan with you</h3>
+          <p>
+            We ask a few practical questions and suggest a simple plan: hours of support, possible costs and options.
+          </p>
+        </div>
+        <div class="step">
+          <h3>3. Get local support</h3>
+          <p>
+            We stay in touch during your stay and join you in person when needed, so you are never alone in a new country.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="section-subtitle">
+        Tell us briefly who you are and how we can help. We will reply as soon as possible.
+      </p>
+      <div class="contact-wrapper">
+        <!-- Mailto form -->
+        <form action="mailto:ilkeruysaler@gmail.com" method="POST" enctype="text/plain">
+          <label for="name">Name</label>
+          <input id="name" name="Name" type="text" placeholder="Your full name" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="Email" type="email" placeholder="you@example.com" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" placeholder="Dates, city and what you need support with" required></textarea>
+
+          <button type="submit" class="btn-primary">Send message</button>
+        </form>
+
+        <div class="contact-info">
+          <div class="contact-tag">Direct contact</div>
+          <p>
+            <strong>WhatsApp:</strong>
+            <a href="https://wa.me/905059974766" target="_blank" rel="noopener noreferrer">
+              +90 505 997 47 66
+            </a>
+            <br />
+            <strong>Email:</strong>
+            <a href="mailto:ilkeruysaler@gmail.com">ilkeruysaler@gmail.com</a>
+          </p>
+          <p>
+            We are based in Türkiye and understand both traditional ways of doing things and modern systems. You focus on your work or travel – we handle the practical side with you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> RudyGuidesYou. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
